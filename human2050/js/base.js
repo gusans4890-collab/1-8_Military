@@ -6,7 +6,7 @@ export const BASE = { x0: -380, x1: 380, z0: -480, z1: 360 };
 // 땅은 평평. 경사 느낌은 생활관 단(축대·비탈)으로 낸다
 export const SLOPE = { z: -105, k: 0 }; export const terr = z => -1.6 + Math.max(0, SLOPE.z - z) * SLOPE.k;
 export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
-  const WAVE = [], SHUT = [], G = -1.6, SPOTS = [], spot = (n, x0, x1, z0, z1, ex, ez) => SPOTS.push({ n, x0, x1, z0, z1, ex, ez }), bx = [], solid = [], trees = [], PI = Math.PI, g = new T.Group(); scene.add(g);
+  const LATE = [], WAVE = [], SHUT = [], G = -1.6, SPOTS = [], spot = (n, x0, x1, z0, z1, ex, ez) => SPOTS.push({ n, x0, x1, z0, z1, ex, ez }), bx = [], solid = [], trees = [], PI = Math.PI, g = new T.Group(); scene.add(g);
   let OY = 0; const at = z => (OY = terr(z) + 1.6), flat = () => (OY = 0), SLP = [], bg = [], GL = new Set([0x2b3640, 0x35506b, 0x9cc5ee, 0x1c2630]), GW = 0x3e5568, gw = [], B = (x, y, z, w, h, d, c, k = 1) => (GL.has(c) ? bg : c == GW ? gw : bx).push([x, y + OY, z, w, h, d, c, k]);
   const D = (x, y, z, w, h, d, c) => z < SLOPE.z ? SLP.push([x, y + terr(z) + 1.6, z, w, h, d, c]) : B(x, y, z, w, h, d, c); // 땅에 붙는 것(길·선)
   const blk = (x0, x1, z0, z1, h, c, y0 = G, hit = 1) => { B((x0 + x1) / 2, y0 + h / 2, (z0 + z1) / 2, x1 - x0, h, z1 - z0, c); if (hit) solid.push([x0, x1, z0, z1]); };
@@ -55,8 +55,8 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     for (const s of [-1, 1]) { const px = X + s * 13; blk(px - 1.8, px + 1.8, Z - 2, Z + 2, 13.4, 0xa8a49a); for (let k = 0; k < 4; k++) B(px, G + 1.6 + k * 1.8, Z + 2.02, 2.6, .12, .06, 0x8d897f); B(px, G + 13.6, Z, 4, .4, 4.4, 0x8d897f); }
     B(X, G + 11.6, Z, 30, 2.6, 3, 0x1f262c); B(X, G + 10.2, Z, 30.4, .2, 3.2, 0x8d897f);
     for (const r of [0, PI]) post(g, sign('★  육군 제13사단', 20, 1.7, '#1f262c', '#e6c065', .66), X, G + 11.6, Z + (r ? -1.52 : 1.52), r);
-    for (const s of [-1, 1]) { const bxx = X + s * 22; blk(bxx - 3, bxx + 3, Z - 6, Z + 1, 3.4, 0xe9e6de); hip(bxx, G + 3.4, Z - 2.5, 7.4, 8.4, 1.4, 0x4a4f55); B(bxx, G + 1.9, Z + 1.04, 4.6, 1.4, .06, 0x9cc5ee); B(bxx - s * 3.04, G + 1.9, Z - 2.5, .06, 1.4, 4.6, 0x9cc5ee); }
-    lbl('위병소', X - 22, G + 3, Z + 1.08, 0, 3);
+    for (const s of [-1, 1]) { const bxx = X + s * 22; LATE.push(() => pnl(bxx, Z - 9, 7, 7, '', { h: 3.4, doors: 1, rf: 0x4a4f55, wc: 0xe9e6de, kind: '초소' })); }
+    lbl('위병소', X - 22, G + 2.9, Z - 5.38, 0, 2.6); lbl('초소', X + 22, G + 2.9, Z - 5.38, 0, 2.2);
     for (const s of [-1, 1]) { B(X + s * 1.2, -1.1, Z + 6, .6, 1, 1, 0xf2f2ee); B(X + s * 6, -.6, Z + 6, .3, 1.1, .3, 0xd8402f); B(X + s * 3.4, -.15, Z + 6, 5, .14, .14, 0xf4f3ef); for (let i = 0; i < 3; i++) B(X + s * (1.6 + i * 1.5), -.15, Z + 6.01, .6, .15, .15, 0xd8402f); }
     for (const z of [Z + 14, Z - 12]) for (const s of [-1, 1]) { B(X + s * 2.5, -1.53, z, .5, .02, 2.6, 0xf4f3ef); B(X + s * 2.5, -1.53, z - 1.6, 1.4, .02, .5, 0xf4f3ef); }
     for (let i = 0; i < 18; i++) for (const s of [-1, 1]) trees.push([X + s * (26 + (i % 3) * 7), Z - 18 - Math.floor(i / 3) * 9]); }
@@ -214,7 +214,7 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     B(x, G + h - .2, z, w + 2, .4, d + 2, WT); hip(x, G + h, z, w + 2, d + 2, 2.8, 0x4a4f55);
     gaps.forEach((e, i) => lbl(i ? '3·4중대' : '1·2중대', e, G + 3.35, z1 + .18, 0, 1.6, '#4a5246')); for (const e of gaps) { B(e, G + 3, z1 + 1.4, 4.6, .3, 2.8, 0x6c7479); for (const s of [-1, 1]) B(e + s * 2.1, G + 1.5, z1 + 2.6, .2, 3, .2, 0x8d949b); B(e - 1.6, G + 2.6, z1 + .2, .3, .2, .2, 0xfff4d0); }
     B(x, G + h / 2, z1 + .7, 6, h - .2, 1.4, BE); lbl(name, x, G + h - 1.6, z1 + 1.43, 0, 5, '#4a5246'); clock(x, G + h - 4.4, z1 + 1.42, 1.3);
-    const ax = x - 30, az = z0 - 6; blk(ax - 5, ax + 5, az - 3.5, az + 3.5, 4, 0xe9e6de); hip(ax, G + 4, az, 11, 8, 2, 0x3b3f46); B(ax + 5.04, G + 1.4, az, .08, 2.4, 1.4, 0x3a2a20);
+    const ax = x - 30, az = z0 - 6.5; LATE.push(() => pnl(ax, az, 11, 7, '', { h: 3.4, doors: 1, rf: 0x4a4f55, wc: 0xe9e6de, kind: '보급 창고' }));
     D(x - 4, -1.588, z, w + 34, .02, d + 22, 0xb7b7b1); for (let i = 0; i < 9; i++) B(x0 + 4 + i * 8.5, G + .4, z1 + 1.2, 1.6, .8, .8, 0x4f7a3a);
     solid.push([x0, x1, z0, z1]); BAR.push({ x0, x1, z0, z1, BW, n, fh, E, ST, zL, zF0, r }); };
   // 생활관 안 바닥 높이 목록(층 + 계단). 생활관 밖이면 null
@@ -234,7 +234,6 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
   const setAD = d => { for (const l of d.lv) { const th = d.o * 1.4, ux = l.ax == 'x' ? l.s : 0, uz = l.ax == 'x' ? 0 : l.s, nx = l.ax == 'x' ? 0 : d.sw, nz = l.ax == 'x' ? d.sw : 0, dx = ux * Math.cos(th) + nx * Math.sin(th), dz = uz * Math.cos(th) + nz * Math.sin(th);
     ADI.p.set(l.hx + dx * l.L / 2, d.y + d.H / 2, l.hz + dz * l.L / 2); ADI.q.setFromAxisAngle(DIM.up, -Math.atan2(dz, dx)); ADI.s.set(l.L - .03, d.H, .06); ADI.m.compose(ADI.p, ADI.q, ADI.s); ADI.im.setMatrixAt(l.i, ADI.m); } };
   // 생활관 방문: 나무 문짝. 가까이 가면 안쪽으로 열린다
-  DIM.im = new T.InstancedMesh(BOX, S({ color: 0x9a7650, roughness: .6 }), RD2.length); DIM.im.castShadow = true; RD2.forEach((d, i) => setDoor(i, d)); g.add(DIM.im);
   // 대대마다 생활관 앞 간이 연병장: 모래 바닥·흰 선, 작은 사열 단상(지붕), 태극기 깃대
   const MINI = [], mini = (x, zf, zt) => { MINI.push([x - 34, x + 34, zf, zt]); const cz = (zf + zt) / 2, L = zt - zf; B(x, -1.576, cz, 66, .03, L, 0xd3bf96); for (const [xx, zz, ww, dd] of [[x, zf + .4, 64, .15], [x, zt - .4, 64, .15], [x - 32, cz, .15, L - .8], [x + 32, cz, .15, L - .8], [x, cz, .15, L - .8]]) B(xx, -1.555, zz, ww, .02, dd, 0xf4f3ef);
     const sz = zf + 2.4; B(x, G + .4, sz, 6, .8, 3, 0xcfcac0); solid.push([x - 3, x + 3, sz - 1.5, sz + 1.5]); for (let i = 0; i < 2; i++) B(x + 3.6, G + .2 + i * .2, sz + .6 - i * .5, 1.2, .4 + i * .4, .5, 0xcfcac0); for (const s of [-1, 1]) for (const q of [-1, 1]) B(x + s * 2.8, G + 1.95, sz + q * 1.3, .15, 2.3, .15, 0x55595e); B(x, G + 3.15, sz, 6.8, .14, 3.8, 0x5b6168); B(x, G + 1.25, sz - 1.45, 6, .9, .05, 0xb4b8b8);
@@ -267,6 +266,13 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     for (let i = 0; i < Math.max(1, Math.floor(w / 14)); i++) { const ux = xa + 4 + i * 14; B(ux, G + .4, za - .55, 1, .8, .45, 0xe4e4e0); B(ux + .15, G + .42, za - .78, .5, .5, .02, 0x6b7177); }
     B(x, G + .15, z, w + .2, .3, d + .2, 0xb8b4aa);
     D(x, -1.588, z, w + 12, .02, d + 12, 0xb7b7b1); if (name) lbl(name, x + (doors % 2 ? w / 4 : 0), G + h - .7, zb + .12, 0, Math.min(6, w * .22), lc);
+    // 마감: 처마 홈통, 용마루, 박공 환기구, 콘크리트 걸레받이, 소화기함, 안쪽 걸레받이·게시판
+    for (const s of [-1, 1]) B(x, G + h - .02, z + s * (d / 2 + .62), w + 1.2, .16, .2, 0xd9d6cc); B(x, G + h + rh + .06, z, w + 1.3, .12, .55, 0x9aa1a6);
+    for (const s of [-1, 1]) { B(x + s * (w / 2 + .06), G + h + rh * .42, z, .05, .55, 1, 0x9aa1a6); for (let i = 0; i < 4; i++) B(x + s * (w / 2 + .09), G + h + rh * .42 - .2 + i * .13, z, .03, .04, .9, 0x6b7177); }
+    for (const s of [-1, 1]) { B(x, G + .2, z + s * (d / 2 + .05), w + .2, .4, .1, 0xa8a59e); B(x + s * (w / 2 + .05), G + .2, z, .1, .4, d + .2, 0xa8a59e); }
+    B(dX(0) + 1.7, G + 1.1, zb + .12, .4, .65, .2, 0xc81e1e); B(dX(0) + 1.7, G + 1.1, zb + .23, .3, .5, .02, 0xf4f4f0);
+    for (const s of [-1, 1]) { B(x, G + .06, z + s * (d / 2 - T2 - .02), w - .5, .12, .03, 0x55595e); B(x + s * (w / 2 - T2 - .02), G + .06, z, .03, .12, d - .5, 0x55595e); }
+    if (w > 12) { B(xa + T2 + .03, G + 1.6, z, .04, 1, Math.min(3, d - 3), 0x8a6a4a); B(xa + T2 + .06, G + 1.6, z, .02, .85, Math.min(2.8, d - 3.2), 0xe8e0c8); }
     furnish(kind ?? name ?? '', xa + T2, xb - T2, za + T2, zb - T2, h, dOps.map(o => o[0])); };
   // 안 꾸미기: 이름에 따라 사무실·창고·식당·의무실·취사장·매점
   const desk = (dx, dz, ry = 0) => { B(dx, G + .38, dz, 1.5, .76, .75, 0x9a8466); B(dx, G + .77, dz, 1.56, .03, .8, 0xd8cdb8); B(dx, G + 1.02, dz - .22, .56, .38, .04, 0x15181c); B(dx, G + .46, dz + .62, .48, .1, .48, 0x2c3a5c); B(dx, G + .75, dz + .85, .48, .5, .06, 0x2c3a5c); solid.push([dx - .78, dx + .78, dz - .4, dz + .4]); };
@@ -300,6 +306,47 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     const rows = Math.max(1, Math.floor((Dp - 3) / 2.4)), cols = Math.max(1, Math.floor((W - 2) / 3.4));
     for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const dx = a + 1.7 + (W - 3.4) * (cols > 1 ? i / (cols - 1) : .5), dz = c + 1.1 + j * 2.4; if (dz > e - 2.6) continue; desk(dx, dz); }
     B(mx, G + 1.7, c + .05, Math.min(4, W - 2), 1.2, .04, 0xf6f6f2); B(a + .4, G + .9, e - 1.2, .7, 1.8, .5, 0x8d949b); solid.push([a, a + .8, e - 1.5, e - .9]); };
+  // 간부·독신자 숙소: 속이 빈 벽돌 5층. 가운데 복도, 뒤 가운데 계단, 층마다 1인실(침대·책상·옷장)과 방문
+  const apt = (x, z, name, n = 5, w = 30, d = 14) => {
+    spot(name, x - w / 2, x + w / 2, z - d / 2, z + d / 2, x, z + d / 2 + 5);
+    const fh = 3.4, t = .3, x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, IN = 0xefede6, FLR = 0xcdc6b8, WT = 0xf4f1e8, BE = 0xc9a27a, BW = [], E = k => G + .02 + k * fh, r = fh / 2;
+    const W = (a, b, c, e, y0, y1, col = IN) => { B((a + b) / 2, (y0 + y1) / 2, (c + e) / 2, b - a, y1 - y0, e - c, col); BW.push([a, b, c, e, y0, y1]); };
+    const zb = z - 1.2, zf = z + 1.2, zL = zb - 1.3, zF0 = z0 + t + 1.2, ST = [[x - 2.3, x + 2.3]];
+    const back = [[x0 + t, x - 8.6], [x - 8.6, x - 2.3], ST[0], [x + 2.3, x + 8.6], [x + 8.6, x1 - t]], front = [[x0 + t, x - 8.6], [x - 8.6, x - 2], [x - 2, x + 2], [x + 2, x + 8.6], [x + 8.6, x1 - t]];
+    const winX = []; for (let wx = x0 + 2.2; wx < x1 - 1; wx += 3.6) if (Math.abs(wx - x) > 2.8) winX.push(wx);
+    const wo = c => [c, 1.8, .95, 2.45, 1], opsF = k => [...winX.map(wo), ...(k ? [[x, 1.8, .95, 2.45, 1]] : [[x, 2.4, 0, 2.6, 0]])], opsB = () => winX.map(wo), opsS = () => [[z + 3.5, 1.6, .95, 2.45, 1], [z - 3.5, 1.6, .95, 2.45, 1]];
+    for (let k = 0; k < n; k++) { const y0 = G + k * fh; holeWall('x', z1 - t / 2, x0, x1, y0, fh, t, IN, opsF(k)); holeWall('x', z0 + t / 2, x0, x1, y0, fh, t, IN, opsB()); for (const s of [-1, 1]) holeWall('z', s > 0 ? x1 - t / 2 : x0 + t / 2, z0 + t, z1 - t, y0, fh, t, IN, opsS());
+      for (const [c, ww, a, b, gl] of opsF(k)) if (gl) frame('x', z1, 1, c, y0 + a, ww, b - a); for (const [c, ww, a, b] of opsB()) frame('x', z0, -1, c, y0 + a, ww, b - a); for (const s of [-1, 1]) for (const [c, ww, a, b] of opsS()) frame('z', s > 0 ? x1 : x0, s, c, y0 + a, ww, b - a);
+      if (k) { B(x, y0 + 1.7, z1 + .5, 3.2, .08, 1, 0xd8d4c8); for (const s of [-1, 1]) B(x + s * 1.55, y0 + 2.2, z1 + .95, .05, 1, .05, 0x8d949b); B(x, y0 + 2.7, z1 + .95, 3.1, .05, .05, 0x8d949b); } }
+    BW.push([x0, x1, z0, z0 + t, G, G + n * fh], [x0, x0 + t, z0, z1, G, G + n * fh], [x1 - t, x1, z0, z1, G, G + n * fh], [x0, x1, z1 - t, z1, G + fh, G + n * fh], [x0, x - 1.2, z1 - t, z1, G, G + fh], [x + 1.2, x1, z1 - t, z1, G, G + fh]);
+    const hol = (ops, W0, flip, k) => ops.map(([c, ww, a, b]) => { const u = flip ? W0 - c : c; return [u - ww / 2, u + ww / 2, k * fh + a, k * fh + b]; });
+    { const fr = [], bk = [], sd2 = []; for (let k = 0; k < n; k++) { fr.push(...hol(opsF(k).map(o => [o[0] - x0, ...o.slice(1)]), w, 0, k)); bk.push(...hol(opsB().map(o => [o[0] - x0, ...o.slice(1)]), w, 1, k)); sd2.push(...hol(opsS().map(o => [o[0] - z0, ...o.slice(1)]), d, 0, k)); }
+      face(x, G + n * fh / 2, z1 + .02, w, n * fh, 0, 'AF' + n + w, fr); face(x, G + n * fh / 2, z0 - .02, w, n * fh, PI, 'AB' + n + w, bk); for (const s of [-1, 1]) face(x + s * (w / 2 + .02), G + n * fh / 2, z, d, n * fh, s * PI / 2, 'AS' + n + d, sd2); }
+    for (let f = 1; f <= n; f++) for (const [zz, ww, dd] of [[z1 + .08, w + .1, .1], [z0 - .08, w + .1, .1]]) B(x, G + f * fh - .05, zz, ww, .22, dd, WT);
+    // 현관: 유리 양짝문, 캐노피, 계단, 이름
+    { const db = [x - 1.2, x + 1.2, z1 - t, z1, G, G + 2.6]; BW.push(db); adoor(x, z1 - t / 2, 'x', 2.4, -1, G, 2.55, 0x46606f, db); DP.push([x, z1 + 3.4, [0, 1]]); B(x, G + 2.9, z1 + 1.3, 4.2, .25, 2.6, 0x6c7479); for (const s of [-1, 1]) B(x + s * 1.9, G + 1.4, z1 + 2.4, .18, 2.8, .18, 0x8d949b); B(x, G + .1, z1 + 1.3, 4, .2, 2.4, 0xa8a59e); B(x - 1.5, G + 2.5, z1 + .2, .3, .2, .2, 0xfff4d0); }
+    lbl(name, x, G + 3.5, z1 + .18, 0, 4, '#4a5246');
+    // 바닥판·천장
+    B(x, G + .02, z, w - .6, .04, d - .6, FLR); B(x, G + .045, z, w - .7, .01, 2.4, 0xb7b2a6);
+    for (let k = 1; k <= n; k++) { const y = G + k * fh, pc = (a, b, c, e) => { B((a + b) / 2, y - .02, (c + e) / 2, b - a, .04, e - c, k < n ? FLR : WT); B((a + b) / 2, y - .14, (c + e) / 2, b - a, .2, e - c, 0xf2f2ee); };
+      if (k == n) pc(x0 + t, x1 - t, z0 + t, z1 - t); else { pc(x0 + t, x1 - t, zL, z1 - t); pc(x0 + t, x - 2.3, z0 + t, zL); pc(x + 2.3, x1 - t, z0 + t, zL); } }
+    // 계단
+    { const [sa, sb] = ST[0], mid = x, run = (zL - zF0) / 11;
+      for (let k = 0; k < n - 1; k++) { const y = E(k); B(mid, y + r - .1, (z0 + t + zF0) / 2, sb - sa, .2, zF0 - z0 - t, 0xbdbab2); W(mid - .08, mid + .08, zF0, zL, y - .02, y + fh - .02, 0xd9d6cc);
+        for (let i = 0; i < 11; i++) { B((sa + mid) / 2, y + r * (i + 1) / 11 - .1, zL - (i + .5) * run, mid - sa - .1, .2, run, 0xbdbab2); B((mid + sb) / 2, y + r + r * (i + 1) / 11 - .1, zF0 + (i + .5) * run, sb - mid - .1, .2, run, 0xbdbab2); } }
+      W(sa, sb, zL - .05, zL, E(n - 1), E(n - 1) + 1, 0x8d949b); }
+    // 방: 복도 벽(방문), 칸막이, 침대·책상·옷장·냉장고
+    for (let k = 0; k < n; k++) { const y0 = E(k) - .02, y1 = y0 + fh;
+      for (const [list, zc, sd] of [[back, zb, -1], [front, zf, 1]]) { const c = sd < 0 ? z0 + t : zf + .075, e = sd < 0 ? zb - .075 : z1 - t;
+        list.forEach(([a, b], i) => { if (i) W(a - .075, a + .075, sd < 0 ? z0 + t : zf, sd < 0 ? zb : z1 - t, y0, y1); if (sd < 0 && i == 2 || sd > 0 && i == 2) return; const m = (a + b) / 2;
+          W(a, m - .55, zc - .075, zc + .075, y0, y1); W(m + .55, b, zc - .075, zc + .075, y0, y1); B(m, y0 + 2.3 + (fh - 2.3) / 2, zc, 1.1, fh - 2.3, .15, IN); { const box = [m - .55, m + .55, zc - .07, zc + .07, y0, y0 + 2.3]; BW.push(box); RD2.push({ hx: m - .55, z: zc, y: y0, sd, o: 0, box, y0b: y0 }); }
+          const yy = E(k), ext = sd > 0 ? e : c, aa = a + .1, bb = b - .1; B(aa + .55, yy + .25, ext - sd * 1.15, 1, .45, 2.05, 0x8a6a4a); B(aa + .55, yy + .5, ext - sd * 1.15, .95, .14, 2, 0xe8e6dc); B(aa + .55, yy + .6, ext - sd * 1.15 + sd * .75, .7, .12, .35, 0xffffff); B(aa + .55, yy + .58, ext - sd * 1.35, .97, .08, 1.3, 0x4b5533); BW.push([aa, aa + 1.1, Math.min(ext, ext - sd * 2.2), Math.max(ext, ext - sd * 2.2), yy, yy + 1]);
+          B(bb - .35, yy + .38, ext - sd * 1.1, .7, .76, 1.4, 0x9a8466); B(bb - .5, yy + 1, ext - sd * 1.1, .04, .38, .56, 0x15181c); B(bb - 1, yy + .46, ext - sd * 1.1, .48, .1, .48, 0x2c3a5c); BW.push([bb - .7, bb, Math.min(ext, ext - sd * 1.9), Math.max(ext, ext - sd * 1.9), yy, yy + .8]);
+          B(bb - .3, yy + 1, (c + e) / 2 + (sd > 0 ? -1 : 1) * ((e - c) / 2 - .5), .6, 2, .9, 0xe8e6e0); B(aa + .35, yy + .45, (c + e) / 2 + (sd > 0 ? -1 : 1) * ((e - c) / 2 - .5), .55, .9, .55, 0xf4f4f2); B((a + b) / 2, yy + fh - .26, (c + e) / 2, 1.2, .05, .3, 0xffffff);
+          if (!k) lbl(name.slice(0, 2) + (k + 1) + '0' + (i + 1 + (sd > 0 ? 5 : 0)), m, y0 + 2.7, zc + (sd > 0 ? -.1 : .1), sd > 0 ? PI : 0, .9, '#4a5246'); }); }
+      for (let u = x0 + 3; u < x1 - 2; u += 6) B(u, E(k) + fh - .26, z, 1.2, .05, .3, 0xffffff); }
+    B(x, G + n * fh + .2, z, w + 1.2, .4, d + 1.2, WT); hip(x, G + n * fh + .4, z, w + 1.2, d + 1.2, 2.4, 0x4a4f55); for (const px of [x0 + .4, x1 - .4]) for (const s of [-1, 1]) B(px, G + n * fh / 2, (s > 0 ? z1 : z0) + s * .2, .14, n * fh, .14, 0xd9d6cc);
+    D(x, -1.588, z, w + 14, .02, d + 16, 0xb7b7b1); solid.push([x0, x1, z0, z1]); BAR.push({ x0, x1, z0, z1, BW, n, fh, E, ST, zL, zF0, r }); };
   const small = (x, z, w, d, name, fl = 4) => { at(z + d / 2); const h = fl * 3.4 + .4; blk(x - w / 2, x + w / 2, z - d / 2, z + d / 2, h, 0xc07a52); hip(x, G + h, z, w + 1, d + 1, 2.2, 0x4a4f55); wins(x - w / 2, x + w / 2, z + d / 2, 1, fl, 3.4, G, 3.6, 1.8, 1.3); wins(x - w / 2, x + w / 2, z - d / 2, -1, fl, 3.4, G, 3.6, 1.8, 1.3); for (const t of [-1, 1]) winsZ(z - d / 2, z + d / 2, x + t * w / 2, t, fl, 3.4, G, 3.6, 1.8, 1.3); D(x, -1.588, z, w + 14, .02, d + 14, 0xb7b7b1); B(x, G + 1.3, z + d / 2 + .06, 1.8, 2.6, .08, 0x3a2a20); if (name) lbl(name, x, G + h - .9 + OY, z + d / 2 + .1, 0, Math.min(5, w * .5)); flat(); };
   for (const [x, z, n] of COY) pnl(x, z, 17, 8, n, { doors: 1, h: 3.6 });
   // 대대 본부: 생활관 앞(앞줄)·뒤 도로 건너(뒷줄)
@@ -313,7 +360,7 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     [240, -78, 26, 10, '통신 자재 창고'], [330, -78, 30, 10, '정보통신 장비고'], [330, 25, 30, 9, '유류 보급소'], [250, 140, 26, 10, '소방대'], [330, 140, 30, 10, '화학 물자 창고']]) pnl(x, z, w, d, n, { doors: w > 28 ? 2 : 1 });
   pnl(-205, -250, 60, 24, '병사 식당', { h: 5, doors: 3, wc: 0xe3d3b4, rf: 0x4a4f55, lc: '#4a3020' }); for (let u = -225; u <= -185; u += 10) { B(u, G + 6.4, -258, 2, 1.2, 2, 0xb0b8c0); B(u, G + 7.2, -258, 1.2, .5, 1.2, 0x8d949b); }
   pnl(-84, 322, 28, 12, '면회실', { h: 4.2, doors: 2, wc: 0xe3d3b4, rf: 0x4a4f55, lc: '#4a3020' }); pnl(-152, 322, 30, 13, '위병소 (부대 위병 본부)', { h: 4.6, doors: 2, wc: 0xe0ddd4, rf: 0x4a4f55, lc: '#1f262c', kind: '위병' });
- small(-30, -172, 24, 12, '간부 숙소', 5); small(40, -172, 24, 12, '독신자 숙소', 5);
+ apt(-25, -172, '간부 숙소', 5); apt(40, -172, '독신자 숙소', 5);
   pnl(-300, 160, 30, 10, '정비 사무실', { doors: 1 }); pnl(-200, 60, 24, 9, '체육 창고', { doors: 1 }); pnl(330, -110, 36, 12, '보급 창고'); pnl(250, 40, 24, 9, '유류 관리실', { doors: 1 });
 
   // ---------- 실내 체육관: 둥근 강판 지붕, 회색 판넬 외벽, 유리 정면·돌출 캐노피·넓은 계단, 안은 농구·배구·배드민턴 코트 ----------
@@ -408,9 +455,9 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     solid.push([X - w / 2, X + w / 2, Z - d / 2, Z - d / 2 + 1.5]);
     for (let i = 0; i < 8; i++) { const c = new T.Mesh(new T.CylinderGeometry(.3, .3, .9, 12), S({ color: [0x2f68b0, 0xd8402f, 0x4b5320][i % 3], roughness: .6 })); c.position.set(X + w / 2 - 1.2 - (i % 2) * .7, G + .45, Z - 6 + Math.floor(i / 2) * .7); g.add(c); } solid.push([X + w / 2 - 2, X + w / 2, Z - 6.4, Z - 3.4]);
     for (let i = 0; i < 10; i++) { const tr = new T.Mesh(new T.TorusGeometry(.48, .2, 8, 16), S({ color: 0x1c2229, roughness: .9 })); tr.position.set(X - w / 2 + .9, G + .55 + (i % 5) * .02, Z - 8 + i * .9); tr.rotation.y = PI / 2; g.add(tr); } solid.push([X - w / 2, X - w / 2 + 1.5, Z - 8.6, Z + 1]);
-    for (const s of [-1, 1]) { const wx = X + s * (w / 2 + 6); blk(wx - 6, wx + 6, Z - 10, Z + 8, 6.2, WP); ribs(wx - 6, wx + 6, Z + 8.02, Z + 8.02, 6.2); ribs(wx - 6, wx + 6, Z - 10.02, Z - 10.02, 6.2);
+    for (const s of [-1, 1]) { const wx = X + s * (w / 2 + 6), dx0 = wx - s * 3; blk(wx - 6, wx + 6, Z - 10, Z - 9.8, 6.2, WP); blk(wx - 6, wx - 5.8, Z - 10, Z + 8, 6.2, WP); blk(wx + 5.8, wx + 6, Z - 10, Z + 8, 6.2, WP); blk(wx - 6, dx0 - .7, Z + 7.8, Z + 8, 6.2, WP); blk(dx0 + .7, wx + 6, Z + 7.8, Z + 8, 6.2, WP); B(dx0, G + 2.35 + 1.95, Z + 7.9, 1.4, 3.9, .2, WP); { const db = [dx0 - .7, dx0 + .7, Z + 7.8, Z + 8]; solid.push(db); adoor(dx0, Z + 7.9, 'x', 1.4, -1, G, 2.3, 0x9aa1a6, db, 0); DP.push([dx0, Z + 9.5, [0, 1]]); } B(wx, G + .03, Z - 1, 11.6, .06, 17.6, 0xc4c0b6); B(wx, G + 6.1, Z - 1, 11.6, .08, 17.6, 0xf4f4f0); furnish(s < 0 ? '부품 창고' : '정비 사무', wx - 5.8, wx + 5.8, Z - 9.8, Z + 7.8, 6.2, [dx0]); ribs(wx - 6, wx + 6, Z + 8.02, Z + 8.02, 6.2); ribs(wx - 6, wx + 6, Z - 10.02, Z - 10.02, 6.2);
       const a = Math.atan2(2.2, 12), m = mesh(BOX, RF, wx, G + 6.2 + 1.1, Z - 1, { map: tex(5, PI / 2), roughness: .45, metalness: .5 }); m.scale.set(Math.hypot(12, 2.2) + .8, .14, 19.4); m.rotation.z = -s * a;
-      for (const zz of [Z - 5, Z + 2]) { B(wx + s * 6.05, G + 2.6, zz, .06, 1.2, 1.6, WP); B(wx + s * 6.08, G + 2.6, zz, .05, 1, 1.4, 0x35506b); } B(wx, G + 2.6, Z + 8.06, 1.4, 1.1, .05, 0x35506b); B(wx - s * 3, G + 1.2, Z + 8.06, 1.1, 2.3, .05, 0x8d949b); }
+      for (const zz of [Z - 5, Z + 2]) { B(wx + s * 6.05, G + 2.6, zz, .06, 1.2, 1.6, WP); B(wx + s * 6.08, G + 2.6, zz, .05, 1, 1.4, 0x35506b); } B(wx, G + 2.6, Z + 8.06, 1.4, 1.1, .05, 0x35506b); }
     B(X, -1.585, Z + d / 2 + 9, w + 36, .03, 18, 0xc2c2bc);
     const ox = X - w / 2 - 24; pnl(ox, Z + 2, 16, 28, '수송대대 본부', { doors: 1 });
     lbl('수송대대 정비고', X, G + h - 1.1, Z + d / 2 + .16, 0, 8, '#2b3640'); }
@@ -494,6 +541,8 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     { const x = X1 + 4; for (let i = 0; i < 4; i++) B(x, G + .25 + i * .45, z0 + 4 + i * 1, 14, .12, .6, 0x4f7fb0); B(x, G + 3.6, z0 + 6, 15, .2, 6, 0x2f68b0); }
     lbl('사격장 · 사격 중 출입 금지', 0, G + 3.2, z0 + 5.6, 0, 12, '#b3261e');
     spot('사격장', X0, X1, z1, z0, 0, z0 + 8); }
+  for (const f of LATE) f();
+  DIM.im = new T.InstancedMesh(BOX, S({ color: 0x9a7650, roughness: .6 }), RD2.length); DIM.im.castShadow = true; RD2.forEach((d, i) => setDoor(i, d)); g.add(DIM.im);
   { let n = 0; for (const d of AD) for (const l of d.lv) l.i = n++; ADI.im = new T.InstancedMesh(BOX, S({ roughness: .4, metalness: .3 }), n); ADI.im.castShadow = true; for (const d of AD) { for (const l of d.lv) ADI.im.setColorAt(l.i, ADI.c.setHex(d.col)); setAD(d); } g.add(ADI.im); }
   // 문 앞에서 가장 가까운 도로까지 콘크리트 보도 (먼저 문 밖으로, 다음 옆으로)
   for (const [px, pz, [ox, oz]] of DP) { let best = null, bd = 1e9; for (const [a, b, c, d] of RD) { const qx = Math.max(a, Math.min(b, px)), qz = Math.max(c, Math.min(d, pz)); if ((qx - px) * ox + (qz - pz) * oz < -1) continue; const dd = Math.hypot(qx - px, qz - pz); if (dd < bd) { bd = dd; best = [qx, qz]; } }
