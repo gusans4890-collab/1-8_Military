@@ -373,7 +373,7 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
       B(X - 15, G + 1.1, lz + .5, 5, 2.2, .6, 0x4a3020); B(X - 15, G + 1.2, lz + .82, 4.6, 1.8, .03, GW); for (let i = 0; i < 6; i++) { const c = new T.Mesh(new T.CylinderGeometry(.08, .14, .4, 10), S({ color: 0xc9a94a, metalness: .6, roughness: .3 })); c.position.set(X - 17 + i * .8, G + 1.1 + (i % 2) * .7, lz + .5); g.add(c); } solid.push([X - 17.5, X - 12.5, lz + .1, lz + .9]);
       for (const s of [-1, 1]) { B(X + s * 6, G + .45, zb - 2.5, 3, .1, .5, 0x2f68b0); for (const q of [-1, 1]) B(X + s * 6 + q * 1.3, G + .22, zb - 2.5, .06, .44, .4, 0x8d949b); } lbl('체육관 로비', X, G + 3.6, lz + .14, 0, 3, '#2b3036'); } }
   // ---------- 4. 수송중대 정비고 (흰 샌드위치 패널, 회색 골강판 박공지붕, 정비 셔터 3개, 양쪽 부속동) ----------
-  { const X = -285, Z = 200, w = 84, d = 36, h = 11, rh = 4.5, WP = 0xeef0ee, RF = 0xa3adb5;
+  { const X = -270, Z = 200, w = 84, d = 36, h = 11, rh = 4.5, WP = 0xeef0ee, RF = 0xa3adb5;
     const sc = document.createElement('canvas'); sc.width = 64; sc.height = 8; const k2 = sc.getContext('2d'); k2.fillStyle = '#fff'; k2.fillRect(0, 0, 64, 8); k2.fillStyle = '#8f969c'; for (let i = 0; i < 64; i += 16) k2.fillRect(i, 0, 3, 8);
     const tex = (r, rot = 0) => { const t = new T.CanvasTexture(sc); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(r, 1); t.center.set(.5, .5); t.rotation = rot; return t; };
     const gable = (x, y, z, w, d, rh) => { const a = Math.atan2(rh, d / 2), L = Math.hypot(rh, d / 2) + .8; for (const s of [-1, 1]) { const m = mesh(BOX, RF, x, y + rh / 2, z + s * d / 4, { map: tex(w / 4), roughness: .45, metalness: .5 }); m.scale.set(w + 1, .14, L); m.rotation.x = s * a; }
@@ -439,7 +439,7 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
     if (!bus) { bq(W2 * .92, .3, .12, 0, by, -L / 2 - .03, 0x1c2229); bq(W2 * .92, .3, .12, 0, by, L / 2 + .03, 0x1c2229);
       const N = btx(String(tno++)), U = unitM(unit ?? '13수송'); for (const [s, zz] of [[-1, -L / 2 - .1], [1, L / 2 + .1]]) for (const [mm, side] of [[U, 1], [N, -1]]) { const p = new T.Mesh(new T.PlaneGeometry(.55, .14), mm); p.position.set(side * -s * W2 * .3, by, zz); p.rotation.y = s > 0 ? 0 : PI; q.add(p); } }
     q.userData.L = L; q.userData.W = W2; return q; };
-  for (let i = 0; i < 7; i++) truck(-330 + i * 12, 236, PI); for (let i = 0; i < 5; i++) truck(-320 + i * 14, 262, PI); for (let i = 0; i < 4; i++) truck(-250 + i * 12, 290, PI / 2);
+  for (let i = 0; i < 7; i++) truck(-315 + i * 12, 236, PI); for (let i = 0; i < 5; i++) truck(-305 + i * 14, 262, PI); for (let i = 0; i < 4; i++) truck(-235 + i * 12, 290, PI / 2);
 
   // 축구장
   { const X = -270, Z = 65; B(X, -1.58, Z, 104, .05, 66, 0x6aa84f); for (let i = 0; i < 10; i++) B(X - 46 + i * 10.2, -1.56, Z, 5, .02, 62, 0x5f9a46);
@@ -495,6 +495,6 @@ export function buildBase({ T, scene, S, inst, BOX, sign, post }) {
   inst(g, BOX, S({ roughness: .06, metalness: .85, envMapIntensity: 1.2 }), bg);
   inst(g, BOX, S({ roughness: .05, metalness: .55, transparent: true, opacity: .62, depthWrite: false }), gw, false);
   const inS = ([x, z]) => MINI.some(([a, b, c, d]) => x > a && x < b && z > c && z < d) || solid.some(([a, b, c, d]) => x > a - 2.5 && x < b + 2.5 && z > c - 2.5 && z < d + 2.5); for (let i = trees.length; i--;) if (inS(trees[i])) trees.splice(i, 1);
-  spot('수송대대 정비고', -327, -243, 182, 218, -285, 228); spot('위병소 (부대 정문)', -140, -94, 350, 372, -117, 378); spot('연병장 · 사열대', -107, 107, 148, 272, 0, 190); spot('유류고', 255, 336, 56, 126, 270, 132); spot('탄약고', 222, 352, 168, 331, 287, 160); spot('축구장', -322, -218, 31, 99, -270, 104); spot('통신대대 송신탑', 330, 350, -50, -30, 340, -26);
+  spot('수송대대 정비고', -312, -228, 182, 218, -270, 228); spot('위병소 (부대 정문)', -140, -94, 350, 372, -117, 378); spot('연병장 · 사열대', -107, 107, 148, 272, 0, 190); spot('유류고', 255, 336, 56, 126, 270, 132); spot('탄약고', 222, 352, 168, 331, 287, 160); spot('축구장', -322, -218, 31, 99, -270, 104); spot('통신대대 송신탑', 330, 350, -50, -30, 340, -26);
   return { solid, trees, roads: RD, gy, spots: SPOTS, salute: k => TROOPS.forEach(f => f(k)), trucks: TRK, veh, bFl, bFree, tick: (t, dt, px, pz) => { for (const f of WAVE) f.userData.wave(t); { const d = new Date(), sc = d.getSeconds() + d.getMilliseconds() / 1000, mn = d.getMinutes() + sc / 60, hr = d.getHours() % 12 + mn / 60; for (const [h, m, s] of CLK) { h.rotation.z = -hr * PI / 6; m.rotation.z = -mn * PI / 30; s.rotation.z = -sc * PI / 30; } } for (const q of SHUT) { const want = Math.hypot(px - q.x, pz - q.z) < 16 ? 1 : 0; if (q.o == want) continue; q.o += Math.sign(want - q.o) * Math.min(Math.abs(want - q.o), dt * .45); const hh = 8 * (1 - q.o) + .25; q.m.scale.y = hh; q.m.position.y = G + 8 - hh / 2; const op = q.o > .5; q.box[0] = op ? 1e4 : q.b0[0]; q.box[1] = op ? 1e4 : q.b0[1]; } } };
 }
